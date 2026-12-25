@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe — Morpion Web</title>
+  <meta name="description" content="Jouez au Tic Tac Toe (Morpion) en local à deux joueurs ou face à une intelligence artificielle à trois niveaux de difficulté. Interface claire, tactile et responsive.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f7f3ec'/%3E%3Cpath d='M16 18L30 32M30 18L16 32' stroke='%23cf4826' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='43' cy='41' r='8' fill='none' stroke='%2321778a' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="title-group">
+          <h1 class="title">Tic Tac Toe</h1>
+          <p class="subtitle">Alignez trois symboles pour remporter la manche</p>
+        </div>
+        <button
+          type="button"
+          id="sound-toggle"
+          class="icon-btn"
+          aria-pressed="true"
+          aria-label="Couper les sons"
+          title="Activer ou couper les effets sonores"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Paramètres de partie">
+      <div class="segmented" role="group" aria-label="Mode de jeu">
+        <button type="button" id="mode-pvp" class="seg-btn is-active" aria-pressed="true">2 Joueurs</button>
+        <button type="button" id="mode-ai" class="seg-btn" aria-pressed="false">Vs IA</button>
+      </div>
+
+      <div id="difficulty-group" class="difficulty-group" role="group" aria-label="Difficulté de l'IA" hidden>
+        <button type="button" id="diff-easy" class="diff-btn" data-difficulty="easy" aria-pressed="false">Facile</button>
+        <button type="button" id="diff-medium" class="diff-btn is-active" data-difficulty="medium" aria-pressed="true">Moyen</button>
+        <button type="button" id="diff-unbeatable" class="diff-btn" data-difficulty="unbeatable" aria-pressed="false">Imbattable</button>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Tableau des scores">
+      <div id="score-card-x" class="score-item score-x is-turn">
+        <span class="score-symbol" aria-hidden="true">X</span>
+        <span id="label-x" class="score-label">Joueur X</span>
+        <strong id="score-x" class="score-value">0</strong>
+      </div>
+      <div class="score-item score-draw">
+        <span class="score-symbol score-symbol-dash" aria-hidden="true">—</span>
+        <span class="score-label">Nuls</span>
+        <strong id="score-draws" class="score-value">0</strong>
+      </div>
+      <div id="score-card-o" class="score-item score-o">
+        <span class="score-symbol" aria-hidden="true">O</span>
+        <span id="label-o" class="score-label">Joueur O</span>
+        <strong id="score-o" class="score-value">0</strong>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">
+      Tour de <strong class="turn-x">X</strong>
+    </p>
+
+    <section class="board-shell" aria-label="Plateau de jeu Tic Tac Toe">
+      <div id="board" class="board" role="grid" aria-label="Grille 3 par 3">
+        <button type="button" id="cell-0" class="cell" role="gridcell" data-index="0" aria-label="Ligne 1, colonne 1, vide"></button>
+        <button type="button" id="cell-1" class="cell" role="gridcell" data-index="1" aria-label="Ligne 1, colonne 2, vide"></button>
+        <button type="button" id="cell-2" class="cell" role="gridcell" data-index="2" aria-label="Ligne 1, colonne 3, vide"></button>
+        <button type="button" id="cell-3" class="cell" role="gridcell" data-index="3" aria-label="Ligne 2, colonne 1, vide"></button>
+        <button type="button" id="cell-4" class="cell" role="gridcell" data-index="4" aria-label="Ligne 2, colonne 2, vide"></button>
+        <button type="button" id="cell-5" class="cell" role="gridcell" data-index="5" aria-label="Ligne 2, colonne 3, vide"></button>
+        <button type="button" id="cell-6" class="cell" role="gridcell" data-index="6" aria-label="Ligne 3, colonne 1, vide"></button>
+        <button type="button" id="cell-7" class="cell" role="gridcell" data-index="7" aria-label="Ligne 3, colonne 2, vide"></button>
+        <button type="button" id="cell-8" class="cell" role="gridcell" data-index="8" aria-label="Ligne 3, colonne 3, vide"></button>
+      </div>
+      <svg id="win-line-svg" class="win-line-svg" aria-hidden="true">
+        <line id="win-line" class="win-line" x1="0" y1="0" x2="0" y2="0"></line>
+      </svg>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="new-round-btn" class="btn btn-primary">Nouvelle manche</button>
+      <button type="button" id="reset-score-btn" class="btn btn-ghost">Réinitialiser le score</button>
+    </div>
+
+    <footer class="footer">
+      <p>Flèches pour naviguer · Entrée pour jouer · <kbd>R</kbd> pour relancer</p>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
